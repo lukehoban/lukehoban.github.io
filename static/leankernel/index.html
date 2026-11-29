@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean, as the kernel sees it · MoonLean</title>
+<meta name="description" content="An interactive tutorial on Lean 4's type theory and trusted kernel — running a real WebAssembly Lean kernel in your browser, from de Bruijn indices to checking the spine of the Riemann Hypothesis proof.">
+<meta property="og:title" content="Lean, as the kernel sees it">
+<meta property="og:description" content="Learn how Lean verifies mathematics by running a real Lean 4 kernel in your browser — from core expressions and recursors to inspecting and type-checking the spine of the Riemann Hypothesis proof.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean, as the kernel sees it">
+<meta name="twitter:description" content="An interactive guide to Lean 4's trusted kernel, running MoonLean (wasm-gc) in your browser and checking the real proof spine of the Riemann Hypothesis.">
+<link rel="stylesheet" href="/moonlean/leankernel/style.css">
+</head>
+<body>
+<header>
+  <button id="menuBtn" class="menu-btn" aria-label="Toggle lesson list" title="Lessons">☰</button>
+  <div class="brand">λ <strong>Lean, as the kernel sees it</strong> <span class="sub">interactive Lean 4 kernel tutorial · powered by <a id="moonleanLink" href="/moonlean/">MoonLean</a> (<a href="https://github.com/lukehoban/moonlean" target="_blank" rel="noopener">GitHub</a>)</span></div>
+  <nav id="tabs">
+    <button data-tab="lessons" class="active">Lessons</button>
+    <button data-tab="explorer">Explorer</button>
+    <button data-tab="surface">Surface → Kernel</button>
+    <button data-tab="scratch">Scratchpad</button>
+  </nav>
+  <div id="status" class="status">loading kernel…</div>
+</header>
+<main>
+  <section id="lessons" class="tab active">
+    <aside id="toc"></aside>
+    <article id="lesson"></article>
+  </section>
+  <section id="explorer" class="tab">
+    <div class="explorer">
+      <div class="col">
+        <div class="env-switch">
+          <span>Environment:</span>
+          <button data-env="main" class="env-btn active">Prelude</button>
+          <button data-env="rh" class="env-btn">RH Spine</button>
+        </div>
+        <input id="search" placeholder="search constants (e.g. Nat.rec, Eq, star_inequality)…" autocomplete="off">
+        <ul id="results"></ul>
+        <details class="load">
+          <summary>Load export…</summary>
+          <p>Paste lean4export NDJSON (or choose a file). Declarations are checked by the kernel and added to the prelude environment.</p>
+          <input type="file" id="exportFile" accept=".ndjson,.json,.txt">
+          <textarea id="exportText" rows="6" spellcheck="false" placeholder='{"meta": …}'></textarea>
+          <button id="exportLoad">Check and load</button>
+          <pre id="exportOut"></pre>
+        </details>
+      </div>
+      <div class="col wide"><pre id="describe" class="describe">Select a constant to inspect its kernel declaration and DAG anatomy.</pre></div>
+    </div>
+  </section>
+  <section id="surface" class="tab"><div id="surfaceList" class="surface-list"></div></section>
+  <section id="scratch" class="tab"><div id="scratchHost" class="scratch"></div></section>
+</main>
+<script type="module" src="/moonlean/leankernel/app.js"></script>
+</body>
+</html>
