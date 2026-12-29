@@ -1,0 +1,53 @@
+<head>
+<meta charset="UTF-8">
+{{- if .IsHome }}
+<title>{{ .Site.Title }}{{ with .Site.Params.pagetitle }} - {{ . }}{{ end }}</title>
+{{- else }}
+<title>{{ .Title }} | {{ .Site.Title }}</title>
+{{- end }}
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+{{ hugo.Generator }}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+{{- with $.Param "author" }}
+<meta name="author" content="{{ . }}">
+{{- end }}
+{{- if or .Params.tags $.Site.Params.keywords }}
+<meta name="keywords" content="{{ if .Params.tags }}{{ delimit .Params.tags ", " }}{{ else }}{{ delimit $.Site.Params.keywords ", " }}{{ end }}">
+{{- end }}
+{{- if or .Description $.Site.Params.description }}
+<meta name="description" content="{{ if .IsHome }}{{ $.Site.Params.description }}{{ else }}{{ if isset .Params "description" }}{{ .Description }}{{ else }}{{ .Plain | htmlUnescape | safeHTML | truncate 155 }}{{ end }}{{ end }}">
+{{- end }}
+{{- if eq .Site.Params.favicon true }}
+<link rel="icon" type="image/png" href="{{ relURL "/favicon-32x32.png" }}" sizes="32x32">
+<link rel="icon" type="image/png" href="{{ relURL "/favicon-16x16.png" }}" sizes="16x16">
+{{- end }}
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme-pref');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" type="text/css" href="{{ relURL "/css/all.css" }}" />
+{{- if or .Params.math .Site.Params.math -}}
+<link rel="stylesheet" href="{{ relURL "/css/katex.css" }}" crossorigin="anonymous">
+<script defer src="{{ relURL "js/katex.js" }}"  integrity="sha384-PFWG8XW41D5NzhNv5FegM1CUkw9nNLdWug8DuwnUoNEVop9n5frjcnbtsZtxTNjw" crossorigin="anonymous"></script>
+<script defer src="{{ relURL "js/auto-render.js" }}" integrity="sha384-EN2q+JG5/3Z8gD7hT5WZqq+W+9wQR4P3IezfuZmGG5RkNXaaaks85seDJO7WkZlY" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() { renderMathInElement(document.body, { delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ] }); });
+</script>
+{{- end -}}
+<link rel="stylesheet" type="text/css" href="{{ "css/site.css" | relURL }}" />
+{{- with .OutputFormats.Get "rss" }}
+{{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+{{- end }}
+{{- partial "extend_head.html" . }}
+
+{{ template "_internal/opengraph.html" . -}}
+{{ template "_internal/twitter_cards.html" . }}
+{{ template "_internal/schema.html" . }}
+</head>

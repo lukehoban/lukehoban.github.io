@@ -1,9 +1,8 @@
+---
+title: "Luke Hoban"
+lede: "VP of Engineering at GitHub, working on Copilot Agents. Writing about developer tools, programming languages, and physics."
+---
 Welcome 👋.  I'm __Luke Hoban__, VP of Engineering at GitHub working on Copilot Agents. Previously, CTO at [Pulumi](https://github.com/pulumi/pulumi), co-founder of the [TypeScript](https://github.com/Microsoft/TypeScript) project, representative to the ECMA TC39 standards body working on [ECMAScript/JavaScript](https://github.com/tc39/ecma262), product manager on EC2 at [AWS](https://github.com/aws), and many other developer tools and cloud platform roles.
-
-## 📝 Blog 
-
-* [A Fast Path to Modern Physics](/posts/fast-physics/)
-* [Untyped Lambda Calculus, Church Numerals, and the Y Combinator in Go](/posts/untyped-lambda-calculus/)
 
 ## 👨‍💻 Work 
 

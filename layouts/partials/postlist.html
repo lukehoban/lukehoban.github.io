@@ -1,0 +1,12 @@
+<ol class="post-list">
+{{- range . }}
+<li class="post-item">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+<div>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}{{ if .Draft }}<span class="draft-label">Draft</span>{{ end }}</a></h3>
+<p class="summary">{{ if .Params.description }}{{ .Description }}{{ else }}{{ .Plain | htmlUnescape | truncate 180 }}{{ end }}</p>
+<p class="meta">{{ .ReadingTime }} min read{{ with .Params.tags }}{{ range . }} <a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}{{ end }}</p>
+</div>
+</li>
+{{- end }}
+</ol>
