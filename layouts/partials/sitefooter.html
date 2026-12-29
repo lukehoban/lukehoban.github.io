@@ -1,0 +1,10 @@
+<div class="site-footer">
+<div class="wrap">
+<p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
+<ul>
+{{- range .Site.Params.social }}
+<li><a href="{{ relURL .url }}"><i class="icons {{ .icon }}" aria-hidden="true"></i> {{ .name }}</a></li>
+{{- end }}
+</ul>
+</div>
+</div>

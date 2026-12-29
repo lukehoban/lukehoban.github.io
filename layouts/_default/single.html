@@ -1,0 +1,16 @@
+{{- define "main" }}
+<article class="wrap post">
+<header class="post-header">
+<h1>{{ .Title }}</h1>
+<p class="meta">
+{{- if and (ne .Date.Year 1) (not .Params.nodate) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ end }}
+{{- .ReadingTime }} min read
+{{- with .Params.tags }}{{ range . }} <a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}{{ end }}
+</p>
+</header>
+<div class="prose">
+{{ .Content }}
+</div>
+<footer class="post-footer"><a href="{{ "/posts/" | relURL }}">&larr; All posts</a></footer>
+</article>
+{{- end }}

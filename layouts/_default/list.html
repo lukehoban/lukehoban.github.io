@@ -1,0 +1,7 @@
+{{- define "main" }}
+<div class="wrap">
+<h1 class="page-title">{{ if isset .Data "Term" }}{{ humanize .Data.Term }}{{ else }}{{ .Title }}{{ end }}</h1>
+<div class="prose">{{ .Content }}</div>
+{{ partial "postlist.html" (where .Data.Pages "Type" "ne" "page") }}
+</div>
+{{- end }}

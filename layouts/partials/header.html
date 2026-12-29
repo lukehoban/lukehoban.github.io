@@ -1,0 +1,20 @@
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="{{ "/" | relURL }}">
+{{- if .Site.Params.Avatar }}<img src="{{ relURL .Site.Params.Avatar }}" alt="" width="36" height="36">{{ end -}}
+<span>{{ .Site.Title }}</span>
+</a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+{{- $here := . }}
+{{- range .Site.Menus.main }}
+<li><a href="{{ .URL }}"{{ if or (eq $here.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $here.RelPermalink .URL)) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+{{- end }}
+{{- if fileExists "static/leankernel/index.html" }}
+<li><a href="/leankernel/">Lean Kernel</a></li>
+{{- end }}
+</ul>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+</nav>
+</div>
+</header>
