@@ -1,6 +1,6 @@
 ---
 title: "A Fast Path to Modern Physics"
-date: 2026-12-30T00:00:00Z
+date: 2026-12-29T00:00:00Z
 description: "A path from Newtonian mechanics to relativity, electromagnetism, and gravity."
 tags: ["physics", "relativity", "electromagnetism"]
 draft: false
