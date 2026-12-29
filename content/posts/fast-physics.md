@@ -5,6 +5,7 @@ description: "A path from Newtonian mechanics to relativity, electromagnetism, a
 tags: ["physics", "relativity", "electromagnetism"]
 draft: false
 math: true
+markup: "mmark"
 ---
 
 One of my favorite physics books is [Einstein Gravity in a Nutshell](https://press.princeton.edu/books/hardcover/9780691145587/einstein-gravity-in-a-nutshell) by Anthony Zee.  A subplot of the book that is spread over several sections is a line of thinking that discovers a wide range of physics from a simple starting point, guided by a couple of simple intuitions:
@@ -72,7 +73,7 @@ Let $S[x(t)]$ be the *action* associated with a given function $x(t)$.  It is a 
 
 $$ S[x(t)] = \int dt \left[\frac{m}{2} \left(\frac{dx}{dt}\right)^2 - V(x(t)) \right] $$
 
-The principle of least action says that the path $x(t)$ followed by the object makes $S[x(t)]$ stationary.  We know that one way to find a minimum is to take the derivative and set it to zero.  Here, "take the derivative" means "vary the functional with respect to small changes to the path $x(t)$".  We take a path $x(t)$ between a start and end point, and vary it slightly, holding both ends fixed.  This is expressed as:
+The principle of least action says that the path $x(t)$ followed by the object will be the one for which $S[x(t)]$ is a minimum.  We know that one way to find the minimum is to take the derivative and set it to zero.  In this case "take the derivative" means "vary the functional with respect to small changes to the path $x(t)$".  We take a path $x(t)$ between a start and end point, and vary it slightly, holding both ends fixed.  This is expressed as:
 
 $$ 0 = \delta S[x(t)] $$
 
@@ -113,11 +114,11 @@ We see that we have a square of distance divided by the time. Let's try to expre
 
 An identity we can use is that:
 
-$$ \sqrt{a^2 - b^2} \approx a - \frac{b^2}{2a} - ... $$
+$$ \sqrt{a^2 - b^2} \approx a - \frac{b^2}{2a} - \ldots $$
 
-When  $b \ll a$, we can ignore the $...$.
+When  $b \ll a$, we can ignore the $\ldots$.
 
-$$ \left(a - \frac{b^2}{2a}\right)\left(a - \frac{b^2}{2a}\right) = a^2 - b^2 + \frac{b^4}{4a^2} + ...$$
+$$ \left(a - \frac{b^2}{2a}\right)\left(a - \frac{b^2}{2a}\right) = a^2 - b^2 + \frac{b^4}{4a^2} + \ldots$$
 
 So this is correct up to fourth order in the small $b$.
 
@@ -155,18 +156,16 @@ This is the first major *educated guess* we will make about physics - that the n
 
 But if this is the real action, instead of just an approximation, it has some additional requirements.  To keep the first term real, we must have:
 
-$$ c^2 dt^2 - dx^2 \geq 0 $$
-$$ \left|\frac{d\vec{x}}{dt}\right| \leq c $$
+$$ c^2 dt^2 - dx^2 >= 0 $$
+$$ \frac{dx}{dt} <= c $$
 
 That is, this equation requires that there is an absolute maximum velocity $c$ that is allowed for any body.  We don't yet know what value it has, but we know there must be a maximum, and by testing how objects move at large velocities, we can do experiments to discover what value it must have.
 
 **We've discovered the speed of light!**  (Though we haven't yet shown that light attains this fastest possible speed).
 
-Massive particles follow timelike paths and travel more slowly than $c$; light follows a null path and travels at $c$, as we'll see from Maxwell's equations.
-
 ### Mass-energy equivalence $E = mc^2$
 
-The relativistic free-particle Lagrangian is $L=-mc^2\sqrt{1-v^2/c^2}$. Its conserved energy is $E=\vec{p}\cdot\vec{v}-L=\gamma mc^2$, where $\gamma=1/\sqrt{1-v^2/c^2}$. At rest, this gives $E=mc^2$; at low speeds, the excess energy is approximately $mv^2/2$. This identifies the rest energy associated with mass.
+We saw a constant term $mc^2$ that appeared in the derivation of the action.  If we take our new action as being the true one, then its low-velocity expansion contains a constant term $-mc^2$ plus the kinetic energy term (plus additional corrections).  This constant doesn't affect the dynamics because it doesn't change while varying the action for a given mass $m$.  It is suggestive of a fixed amount of energy associated with a mass.  Indeed, for the free-particle Lagrangian $L=-mc^2\sqrt{1-v^2/c^2}$, the conserved energy $E=\vec p\cdot\vec v-L$ is $\gamma mc^2$, where $\gamma=1/\sqrt{1-v^2/c^2}$; at rest it equals $mc^2$.  If there were a way to convert this mass into energy, we might be able to observe this (which quantum mechanics, the physics of the atom, and ultimately the atomic bomb did indeed discover was possible).
 
 **We've discovered one of the most famous equations in physics - that there is $E=mc^2$ rest energy associated with a mass $m$.**
 
@@ -220,13 +219,13 @@ These "rotate" between a spatial dimension and the time dimension, boosting our 
 
 ## Part 2: To Electromagnetism
 
-For this section, set $c=1$; we will restore it when discussing wave propagation.
+For this section we'll use units where $c=1$ and consider a particle with unit charge. We'll return to charge and restore $c$ below.
 
 We discovered the Lorentz symmetry of the kinematic term in our action, but that symmetry does not appear to apply to the dynamical term of our action which includes the potential $V$.
 
-$$ S =  - mc \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - q\int V dt $$
+$$ S =  - mc \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - \int V dt $$
 
-There's no way to make $qVdt$ into a Lorentz covariant quantity if $V$ is a scalar quantity, since boosts would mix the $dt$ component with a $dx$ component.
+There's no way to make $Vdt$ into a Lorentz covariant quantity if $V$ is a scalar quantity, since boosts would mix the $dt$ component with a $dx$ component.
 
 ### (Electromagnetic) vector potential
 
@@ -236,39 +235,41 @@ One way we can do that is to introduce a new vector $A^\mu=(V, A_1, A_2, A_3)$ s
 
 $$ \int \eta_{\mu\nu}A^\mu dx^\nu =  \int \left[Vdt - \vec{A}\vec{dx}\right] \approx \int V dt  $$
 
-Here $V$ is the electric potential, so a particle of charge $q$ has potential energy $qV$. The last approximate equality holds at low velocity, when the spatial term is small.
+Where the last approximate equality is because $\vec{dx} \ll c dt$ for normal speeds, so that the first term dominates.  For speeds closer to the speed of light, or vector potentials $A_\mu$ dominated by their spatial terms, we might see different physics, but for the low velocity approximation results will match the scalar potential we started with from Newton.
 
 This leads to a full action:
 
-$$ S =  - m \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - q\int \eta_{\mu\nu}A^\mu dx^\nu $$
+$$ S =  - mc \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - \int \eta_{\mu\nu}A^\mu dx^\nu $$
 
 We'll introduce the lowering notation of moving Greek indices downstairs to indicate multiplication by a factor of $\eta_{\mu\nu}$, so that $A_\nu = \eta_{\mu\nu}A^\mu$.  This can be used in both terms above to simplify their notation:
 
-$$ S =  - m \int\sqrt{dx_{\mu}dx^{\mu}} - q\int A_\mu dx^\mu $$
+$$ S =  - mc \int\sqrt{dx_{\mu}dx^{\mu}} - \int A_\mu dx^\mu $$
 
 This is manifestly Lorentz invariant - all components are Lorentz vectors, and the inner product of vectors produces Lorentz scalar values that must transform covariantly under Lorentz transformations, so that the value of $S$ is the same in any Lorentz frame of reference.  It's notable that the additional symmetry of Lorentz invariance of the action puts significant constraints on the shape and structure of this equation.
 
 ### Equations of Motion for the Vector Potential
 
-Let's apply $\delta S = 0$ to discover the equations of motion for this new action incorporating the vector potential. Along the path, $ds=d\tau$ in these units. The free-particle variation, integrated by parts with fixed endpoints, is:
+Let's apply $\delta S = 0$ to discover the equations of motion for this new action incorporating the vector potential.
 
-$$ \delta\left(-m\int ds\right)
-= -m\int \frac{dx_\mu}{d\tau}\,d(\delta x^\mu)
-= m\int d\tau\,\frac{d^2x_\mu}{d\tau^2}\delta x^\mu $$
+$$ 0 = \delta S$$
 
-The interaction term varies as:
+$$ 0 = \delta \left[ - mc \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - \int A_\mu(x(t)) dx^\mu \right]$$
 
-$$ \delta\left(-q\int A_\mu dx^\mu\right)
-= -q\int\left(\partial_\nu A_\mu-\partial_\mu A_\nu\right)dx^\mu\delta x^\nu $$
+$$ 0 = - mc \int \delta \left[ \sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} \right] - \int \left[ \partial_\mu A_\nu(x(t)) \delta x^\mu dx^\nu + A_\mu(x(t)) d\delta x^\mu\right] $$
 
-We'll introduce $F_{\mu\nu} =  \partial_\mu A_\nu - \partial_\nu A_\mu$, so that:
+$$ 0 = - mc \int \delta \left[ \sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} \right] - \int \left[ \partial_\mu A_\nu(x(t)) \delta x^\mu dx^\nu - \partial_\nu A_\mu(x(t)) \delta x^\mu dx^\nu \right] $$
 
-$$ 0 = \int d\tau \left[m\frac{d^2x^\mu}{d\tau^2} - qF^\mu{}_\nu\frac{dx^\nu}{d\tau}\right]\delta x_\mu $$
+We'll introduce $F_{\mu\nu}(x(t)) =  \partial_\mu A_\nu(x(t)) - \partial_\nu A_\mu(x(t)) $ so that we have:
 
-Since $\delta x^\mu$ is arbitrary:
+$$ 0 = \int  d\tau \left[ m \frac{d^2x^{\mu}}{d\tau^2} - F^\mu_\nu \frac{dx^\nu}{d\tau}\right] \delta x_\mu $$
 
-$$ m\frac{d^2x^\mu}{d\tau^2}
-= qF^\mu{}_\nu\frac{dx^\nu}{d\tau} $$
+Here $ds=d\tau$ because $c=1$. Varying the square root and integrating by parts with fixed endpoints gives $-m\int \frac{dx_\mu}{d\tau}d(\delta x^\mu)=m\int d\tau \frac{d^2x_\mu}{d\tau^2}\delta x^\mu$. Writing $dx^\nu=(dx^\nu/d\tau)d\tau$ in the second term gives the expression above.
+
+Or, since $ \delta x^\mu $ is arbitrary:
+
+$$ 0 =  m \frac{d^2x^{\mu}}{d\tau^2} - F^\mu_\nu \frac{dx^\nu}{d\tau} $$
+
+$$  m \frac{d^2x^{\mu}}{d\tau^2} = F^\mu_\nu \frac{dx^\nu}{d\tau} $$
 
 This looks a lot like $ma = F$ that we started with!  But the structure of the action requires the force to be proportional to the velocity $\frac{dx^\nu}{d\tau}$, and proportional to the tensor $F_{\mu\nu}$ derived from the derivative of the vector potential $A_\mu$.
 
@@ -276,18 +277,25 @@ This looks a lot like $ma = F$ that we started with!  But the structure of the a
 
 We know that $F_{\mu\nu}$  must be antisymmetric ($F_{\mu\nu} = - F_{\nu\mu}$) from its definition.   That means there are only six unique values, and we can name them as follows:
 
-$$F_{\mu\nu} = \begin{pmatrix} 0 & E_1 & E_2 & E_3 \cr - E_1 & 0 & -B_3 & B_2 \cr - E_2 & B_3 & 0 & - B_1 \cr - E_3 & -B_2& B_1& 0 \end{pmatrix} $$
+$$F_{\mu\nu} = \begin{pmatrix} 0 & E_1 / c & E_2 / c & E_3 / c \cr - E_1 / c & 0 & -B_3 & B_2 \cr - E_2 / c & B_3 & 0 & - B_1 \cr - E_3 / c & -B_2& B_1& 0 \end{pmatrix} $$
 
 This introduces two vectors $\vec{E} = (E_1,E_2,E_3)$ and  $\vec{B} = (B_1,B_2,B_3)$ that together define $F_{\mu\nu}$ (and vice versa).
 
-At low velocity, proper time and coordinate time are approximately equal. Expanding the spatial components gives:
+We can expand out our equations of motion in terms of $\vec{E}$ and $\vec{B}$ instead to see what they say in a more familiar notation.
 
-$$ m\frac{d^2\vec{x}}{dt^2}
-= q\left(\vec{E}+\frac{d\vec{x}}{dt}\times\vec{B}\right) $$
+For $\mu = 1$ we have:
+
+At low velocity, $d\tau\approx dt$, and raising the spatial index gives:
+
+$$ m \frac{d^2x^1(t)}{dt^2} = E_1 + B_3 \frac{dx^2}{dt} - B_2 \frac{dx^3}{dt}$$
+
+Or, generalizing to $\mu = 1,2,3$ we have:
+
+$$ m \frac{d^2\vec{x}(t)}{dt^2} = \vec{E} + \frac{d\vec{x}}{dt}  \times \vec{B} $$
 
 **We have discovered the Lorentz Force Law.**
 
-We can of course measure and observe the two three-dimensional vector fields $\vec{E}$ and $\vec{B}$ as the electric and magnetic fields.  These are just the components of the much more symmetrical $F_{\mu\nu}$ which itself is formed from derivatives of the vector potential $A_\mu$.  If we know any of these, we know the rest.  The Lorentz force law follows from the Lorentz-covariant coupling to the vector potential chosen here.
+We can of course measure and observe the two three-dimensional vector fields $\vec{E}$ and $\vec{B}$ as the electric and magnetic fields.  These are just the components of the much more symmetrical $F_{\mu\nu}$ which itself is formed from derivatives of the vector potential $A_\mu$.  If we know any of these, we know the rest.  The unique structure of the electromagnetic fields and their force on an object turns out to be effectively the only structure allowed for a Lorentz-covariant potential.  So we didn't have to "guess" this form; the simple assumption that we should take Lorentz invariance seriously while incorporating a potential into the equations required us to have the form of the Lorentz force law.
 
 ### Gauge Invariance
 
@@ -295,10 +303,9 @@ We have introduced a vector potential $A_\mu$, but we have so far not said anyth
 
 We can observe an interesting fact about $A_\mu$.  If we change our $A_\mu$ to $A^\prime_\mu = A_\mu + \partial_\mu\Lambda$ then the term $\int A_\mu dx^\mu$ changes by the following:
 
-$$ -q\int \partial_\mu\Lambda(x) dx^\mu
-= -q\left[\Lambda(x_f)-\Lambda(x_i)\right] $$
+$$ \int \partial_\mu\Lambda(x) dx^\mu  = \int d\Lambda(x) $$
 
-This depends only on the fixed endpoints and does not affect the equations of motion.
+This is the difference $\Lambda(x_f)-\Lambda(x_i)$ at the fixed endpoints, so it doesn't affect the equations of motion.
 
 So even though we were able to specify the vector potential $A_\mu$ arbitrarily, it is actually overspecified; any change by $\partial_\mu \Lambda(x)$ for any $\Lambda(x)$ will represent the same physics.
 
@@ -310,11 +317,17 @@ This gauge freedom is similar to how the potential $V$ for gravity has no absolu
 
 As we've done several times before in this path to modern physics, let's take the newly found symmetry/invariance very seriously.  What if gauge invariance of the vector potential is fundamental?
 
-To discover the equations of motion for the vector potential field, we add a term to the action for the field $A_\mu(x)$. We choose the simplest local, gauge-invariant quadratic term:
+To discover the equations of motion for the vector potential field, we must add a term to the action for the existence of the potential $A_\mu(x)$.  We need three things to be true about this term for it to capture the dynamics of the field:
 
-$$ F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu $$
+* It must contain two powers of the time derivative of $A_\mu(x)$.
+* It must be gauge invariant.
+* It must be a Lorentz scalar to be a term in the action.
 
-Contracting this field strength gives a Lorentz scalar with two powers of derivatives. The choice of this simplest quadratic field action is an additional assumption; symmetry alone allows more general terms.
+To capture the dynamics of the potential, it must involve two powers of the time derivatives of $A_\mu(x)$ just like the term $\frac{m}{2} \left(\frac{dx}{dt}\right)^2$ in the point particle equations of motion contains two powers of the time derivative of $x$.
+
+We also now expect this term to be gauge invariant.  One gauge invariant quantity we can build from derivatives of $A_\mu(x)$ is the one we stumbled upon earlier:
+
+$$ F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$$
 
 Under a gauge transformation, the value of $F_{\mu\nu}$ is unchanged, which explains why this value could show up in the equations of motion (and be equivalent to the measurable $\vec{E}$ and $\vec{B}$), even though $A_\mu(x)$ itself isn't measurable.
 
@@ -322,13 +335,13 @@ So if $F_{\mu\nu}$ contains first derivatives, then the square of $F_{\mu\nu}$ w
 
 $$ \int d^4x \left(-\frac{1}{4}F_{\mu\nu}(x)F^{\mu\nu}(x)\right) $$
 
-This is the chosen action for the dynamics of the field $A_\mu(x)$.
+This is the action that specifies all the dynamics of the field $A_\mu(x)$.
 
 The full action for an interacting object and the vector potential field is:
 
-$$ S = - m \int\sqrt{\eta_{\mu\nu}dx^{\mu}dx^{\nu}} - q\int A_\mu(X)dX^\mu - \int d^4x \frac{1}{4}F_{\mu\nu}(x)F^{\mu\nu}(x) $$
+$$ S = - mc \int\sqrt{\eta&#95;{\mu\nu}dx^{\mu}dx^{\nu}} - \int A(x)&#95;\mu dx^\mu - \int d^4x \frac{1}{4}F&#95;{\mu\nu}(x)F^{\mu\nu}(x) $$
 
-The first and second terms involve the object traversing the path $X^\mu(\tau)$ and the second and third terms involve the vector field $A_\mu(x)$ defined at all points in spacetime.  We have seen how the object behaves within this field.  How does the field behave in response to the object?
+The first and second terms involve the object traversing the path $x_\mu(t)$ and the second and third terms involve the vector field $A_\mu(x)$ defined at all points in spacetime.  We have seen how the object behaves within this field.  How does the field behave in response to the object?
 
 ### The equations of motion of the vector field
 
@@ -348,7 +361,7 @@ And, integrating by parts again:
 
 $$ = \int d^4x \left[\partial_\mu F^{\mu\nu}(x)\right]\delta A_\nu(x)$$
 
-And, since this applies for any $\delta A_\nu(x)$, the term inside the $[...]$ must be 0.
+And, since this applies for any $\delta A_\nu(x)$, the term inside the $[\ldots]$ must be 0.
 
 So, if there were no interaction with any objects, the field's dynamics would be:
 
@@ -356,16 +369,15 @@ $$ \partial_\mu F^{\mu\nu} = 0 $$
 
 Let's vary the second term as well though - representing the interaction.  We'll write it more precisely in terms of the actual path $X$ of the object, so that we can keep $x$ as a value that ranges over all of spacetime.
 
-The interaction term can be written as a spacetime integral:
+$$ \delta \int A(X)&#95;\mu dX^\mu $$
+$$ = \delta \int \left[  \int d^4x \delta^{(4)}(x - X) A&#95;\mu(x) \right]dX^\mu $$
+$$ = \delta \int d^4x \int \delta^{(4)}(x - X) A&#95;\mu(x) dX^\mu $$
+$$ = \int d^4x \int \delta^{(4)}(x - X) dX^\mu \delta A(x)&#95;\mu  $$
+$$ = \int d^4x J^{\mu}(x) \delta A&#95;\mu(x) $$
 
-$$ -q\int A_\mu(X)dX^\mu = -\int d^4x\,J^\mu(x)A_\mu(x) $$
+For $J^{\mu}(x) = \int \delta^{(4)}(x - X) dX^\mu$ which is a vector field that is non-zero only on the path of the object, and tangent to the path at all points.
 
-where
-
-$$ J^\mu(x)=q\int d\tau\,\frac{dX^\mu}{d\tau}
-\delta^{(4)}(x-X(\tau)) $$
-
-This four-current is non-zero only on the object's path, points along it, and is proportional to its charge.
+We have used unit charge here. For a particle of charge $q$, replace the interaction term by $-q\int A_\mu dX^\mu$ and multiply this current by $q$. The force derived above is likewise multiplied by $q$.
 
 So, putting these two pieces together, when the field interacts with an object, we have:
 
@@ -373,9 +385,9 @@ $$ \partial_\mu F^{\mu\nu}(x) = J^\nu(x) $$
 
 ### Maxwell's Equations
 
-If we write $J^\mu=(\rho,\vec{J})$ and use the previous breakdown of $F_{\mu\nu}$ as $\vec{E}$ and $\vec{B}$, the time component gives:
+If we name $J_0 = \rho$ and the other terms $\vec{J}$, and use the previous breakdown of $F_{\mu\nu}$ as $\vec{E}$ and $\vec{B}$ then we have a few terms of this equation:
 
-$$ \partial_i F^{i 0} = \vec{\nabla}\cdot\vec{E}=\rho $$
+$$ \partial_i F^{i 0} = \partial_i E^i = \vec{\nabla} \cdot \vec{E} = J^0  = \rho$$
 
 Or:
 
@@ -383,19 +395,26 @@ $$ \vec{\nabla} \cdot \vec{E} = \rho $$
 
 **We've discovered one of Maxwell's equations - Gauss's Law.**
 
-The spatial components give:
+And:
 
-$$ \vec{\nabla}\times\vec{B}
-= \frac{\partial\vec{E}}{\partial t}+\vec{J} $$
+$$ \partial_\mu F^{\mu 3} = \partial_0 F^{0 3} + \partial_1 F^{1 3} + \partial_2 F^{2 3} $$
+$$ = -\partial_0 E^3 + \partial_1 B^2 - \partial_2 B^1$$
 
-**We've discovered another of Maxwell's equations - Ampere's Law with Maxwell's displacement current.**
+Which if we complete for the other vector indices, generalizes into:
 
-The other two Maxwell equations are identities because $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$. Commuting partial derivatives gives:
+$$ \vec{\nabla} \times \vec{B} - \frac{\partial \vec{E}}{\partial t} = \vec{J}$$
 
-$$ \vec{\nabla}\cdot\vec{B}=0,\qquad
-\vec{\nabla}\times\vec{E}=-\frac{\partial\vec{B}}{\partial t} $$
+Or:
 
-**We've discovered all four of Maxwell's equations.**
+$$ \vec{\nabla} \times \vec{B} = \frac{\partial \vec{E}}{\partial t} + \vec{J}$$
+
+**We've discovered another of Maxwell's equations - Ampere's Law.**
+
+The other two Maxwell equations are actually even simpler, they are just identities that must be true because $F_{\mu\nu}$ is not just an arbitrary antisymmetric tensor, but is $F_{\mu\nu}(x(t)) =  \partial_\mu A_\nu(x(t)) - \partial_\nu A_\mu(x(t)) $.
+
+Commuting the partial derivatives gives $\vec{\nabla}\cdot\vec{B}=0$ and $\vec{\nabla}\times\vec{E}=-\frac{\partial\vec{B}}{\partial t}$.
+
+**We discovered Maxwell's equations.**
 
 This way of writing the equations of motion also implies current conservation, because $F_{\mu\nu}$ is antisymmetric and partial derivatives commute:
 
@@ -410,13 +429,11 @@ We already knew that from the way we defined $J^\nu(x)$, but this reaffirms how 
 
 By taking Lorentz symmetry seriously, we promoted the potential $V(x)$ to a vector potential $A_\mu(x)$, and discovered that it must interact with objects according to the Lorentz force law.
 
-We then discovered gauge invariance and chose the simplest quadratic action for the vector field consistent with it. Its equations of motion give Maxwell's equations.
+We then discovered a new symmetry, gauge invariance, in the action of the vector potential, and taking that seriously fixed the form of the action for the vector field $A_\mu(x)$ itself.  Solving the equations of motion for this field, we discovered that its dynamics are those of the Maxwell equations.
 
 As a result, assuming these two symmetries are real leads to the discovery of all the properties of electromagnetism.
 
-In empty space, $J^\mu=0$. Choosing the Lorenz gauge, $\partial_\mu A^\mu=0$, the field equation becomes $\partial_\mu\partial^\mu A^\nu=0$. Restoring $c$, this is a wave equation whose solutions propagate at $c$, the invariant speed found in Part 1.
-
-**Light is an electromagnetic wave traveling at the speed $c$.**
+In empty space $J^\mu=0$. Choosing the Lorenz gauge $\partial_\mu A^\mu=0$, the equation becomes $\partial_\mu\partial^\mu A^\nu=0$. Restoring $c$ gives the wave equation $(c^{-2}\partial_t^2-\nabla^2)A^\nu=0$: electromagnetic waves propagate at the speed $c$ we found in Part 1.
 
 ## Part 3: To Gravity
 
@@ -434,19 +451,19 @@ Where:
 
 $$ g_{\mu\nu}(x) = \begin{pmatrix} 1 + \frac{2V(x)}{mc^2}& 0 & 0 & 0 \cr 0 & -1 & 0 & 0 \cr 0 & 0 & -1 & 0 \cr 0 & 0 & 0 & -1 \end{pmatrix} $$
 
-Here $V$ is the Newtonian potential energy of this test mass. Expanding for weak potential and low velocity gives $-mc^2dt + (\frac12 mv^2-V)dt$, the action we started with, apart from the constant rest-energy term. The ratio $V/m$ is the gravitational potential per unit mass, so the resulting metric is independent of the test mass.
+We could expand this out, and use the low velocity approximation twice, to see that it ends up introducing the $Vdt$ term we started with.  Here $V/m$ is the potential per unit mass, so the metric is independent of the test mass.
 
 What if we again take this idea very seriously?  What if this $g_{\mu\nu}$ is actually the true metric of spacetime, and $\eta_{\mu\nu}$ is just the low-order limit when this new potential is small?  What if the length of a vector is actually measured by $g_{\mu\nu}$?  Then everywhere we contract Lorentz indices, we must do so with $g_{\mu\nu}$.
 
-If the metric has nonzero curvature, spacetime is curved. A varying metric can also describe flat spacetime in other coordinates.
+This allows spacetime to be fundamentally curved, similar to how the surface of a sphere is a fundamentally curved two-dimensional surface.  A varying metric alone doesn't guarantee curvature, since even flat spacetime can have a varying metric in different coordinates.
 
-### Curved Spacetime
+###  Curved Spacetime
 
-This introduces a few new concepts. First, the potential is now the metric itself, and it is a tensor instead of a scalar or vector. The metric can vary from point to point; when its curvature is nonzero, spacetime is curved.
+This introduces a few new concepts.  First, the potential is now the metric itself, and it is a tensor instead of a scalar or vector. Second, the metric which determines "distance" in spacetime can depend on the potential and vary across space.  This allows spacetime to be curved.
 
 **We have discovered curved spacetime!**
 
-As in the vector-potential case, other components can be nonzero even though the time-time component dominates at low velocity. The potential energy is $V(x)=\frac{mc^2}{2}(g_{00}(x)-1)$. Only the symmetric part of $g_{\mu\nu}$ contributes to the action, so we consider a symmetric metric with 10 independent components.
+Just like with the vector potential where we realized there could have been non-zero terms elsewhere in the vector, but that the time dimension would have been the only term that dominated at low velocity, similarly, here we see that $g_{\mu\nu}(x)$ could actually have non-constant values in every position, but again for the low velocity case, the time-time value will dominate, and the perceived scalar potential will be $V(x) = \frac{mc^2}{2}(g_{0 0}(x) - 1)$.  The only constraint is that only the symmetric part of $g_{\mu\nu}$ will matter because of how it is incorporated into the action, so we constrain our attention to $g_{\mu\nu}(x) = g_{\nu\mu}(x)$, which means 10 independent functions of spacetime.
 
 ### Motion of an object in curved spacetime
 
@@ -462,18 +479,18 @@ Varying it is different from when we had the metric $\eta_{\mu\nu}$ because now 
 
 Varying it, and defining $L = \sqrt{g_{\mu\nu}(x)\frac{dx^{\mu}}{d\lambda}\frac{dx^{\nu}}{d\lambda}}$, we have:
 
-For the variation, choose $\lambda$ to be proper time, so $L$ is constant.
+Choose $\lambda$ to be proper time along the unvaried path, so that $L$ is constant during the integration by parts below.
 
 $$ 0 =  \delta S $$
 $$ = \int \frac{1}{L} \left[ -\frac{\partial g_{\alpha\beta}}{\partial x^\delta}\delta x^\delta \frac{dx^{\alpha}}{d\lambda}\frac{dx^{\beta}}{d\lambda} -2g_{\alpha\beta} \frac{d\delta x^{\alpha}}{d\lambda}\frac{dx^{\beta}}{d\lambda} \right] d\lambda  $$
 
 Integrating the second term by parts gives:
 
-$$ 0 = \int \frac{1}{L} \delta x^\delta \left[ -\frac{\partial g_{\alpha\beta}}{\partial x^\delta} \frac{dx^{\alpha}}{d\lambda}\frac{dx^{\beta}}{d\lambda} + 2\frac{d}{d\lambda}g_{\delta\beta}\frac{dx^{\beta}}{d\lambda} \right] d\lambda  $$
+$$ 0 = \int \frac{1}{L} \delta x^\delta \left[ -\frac{\partial g_{\alpha\beta}}{\partial x^\delta} \frac{dx^{\alpha}}{d\lambda}\frac{dx^{\beta}}{d\lambda} + 2\frac{d}{d\lambda}\left(g_{\delta\beta}\frac{dx^{\beta}}{d\lambda}\right) \right] d\lambda  $$
 
 Since this must vanish for any $\delta x^\mu$, the piece inside the square brackets must be $0$.  Using the proper time $\tau$ instead of $\lambda$ we have:
 
-$$ \frac{1}{2}\frac{\partial g_{\alpha\beta}}{\partial^\delta} \frac{dx^{\alpha}}{d\tau}\frac{dx^{\beta}}{d\tau} = \frac{d}{d\tau}g_{\delta\beta}\frac{dx^{\beta}}{d\tau}  $$
+$$ \frac{1}{2}\frac{\partial g_{\alpha\beta}}{\partial x^\delta} \frac{dx^{\alpha}}{d\tau}\frac{dx^{\beta}}{d\tau} = \frac{d}{d\tau}\left(g_{\delta\beta}\frac{dx^{\beta}}{d\tau}\right)  $$
 
 $$ \frac{1}{2}\frac{\partial g_{\alpha\beta}}{\partial x^\delta} \frac{dx^{\alpha}}{d\tau}\frac{dx^{\beta}}{d\tau} = \frac{\partial g_{\delta\beta}}{\partial x^\alpha} \frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} + g_{\delta\mu}\frac{d^2 x^\mu}{d\tau^2} $$
 
@@ -493,7 +510,7 @@ This is again reminiscent of $m\frac{d\vec{x}}{dt} = \vec{F}$ for the classical 
 
 **We have discovered the Geodesic Equations.**
 
-When $g_{\mu\nu} = \eta_{\mu\nu}$ in Cartesian coordinates, the Christoffel symbols vanish and $\frac{d^2 x^\mu}{d\tau^2}=0$. They can also be nonzero in flat spacetime with other coordinates; curvature itself is measured by the Riemann tensor. Freely falling objects follow geodesics, with no external force.
+When $g_{\mu\nu} = \eta_{\mu\nu}$ in Cartesian coordinates, these equations say there is no acceleration: $\frac{d^2 x^\mu}{d\tau^2} = 0 $.  Nonzero $ \Gamma^\mu_{\alpha\beta} $ can also arise in flat spacetime in other coordinates; they are not by themselves a measure of curvature.  The potential is now part of the shape of spacetime which describes how objects "fall".
 
 ### Curvature
 
@@ -501,7 +518,7 @@ The Geodesic equation above was derived in the coordinate system using the prope
 
 It's a little too involved to fully "discover" it here, but if we played around with curved spaces enough, we could discover that there is a unique tensor $R_{\mu\nu\delta\rho}$ we can build out of derivatives of the metric $g_{\mu\nu}$ that encodes all of the information about the curvature.
 
-$$ R^{\rho}_{\sigma\mu\nu} = \partial_\mu \Gamma^{\rho}_{\nu\sigma} - \partial_\nu \Gamma^{\rho}_{\mu\sigma} + \Gamma^{\rho}_{\mu\lambda}\Gamma^{\lambda}_{\nu\sigma} - \Gamma^{\rho}_{\nu\lambda}\Gamma^{\lambda}_{\mu\sigma} $$
+$$ R^{\rho}&#95;{\sigma\mu\nu} = \partial&#95;\mu \Gamma^{\rho}&#95;{\nu\sigma} - \partial&#95;\nu \Gamma^{\rho}&#95;{\mu\sigma} + \Gamma^{\rho}&#95;{\mu\lambda}\Gamma^{\lambda}&#95;{\nu\sigma} - \Gamma^{\rho}&#95;{\nu\lambda}\Gamma^{\lambda}&#95;{\mu\sigma} $$
 
 This expresses how much two geodesics (paths $x^\mu(t)$ in curved spacetime that follow the geodesic equations which are "as straight as possible" in the curved spacetime) will accelerate toward each other, as well as measuring the change in a vector as it is translated around an infinitesimal loop in spacetime (since in a curved space, vectors do not stay pointing the same direction when moved around a loop).
 
@@ -515,7 +532,7 @@ And similarly, we can contract again to form:
 
 $$ R  = R^\mu_\mu $$
 
-These are the Ricci tensor and scalar, respectively. They vanish in flat spacetime, though they can also vanish in some curved spacetimes.
+These are the Ricci tensor and scalar respectively.  These values are $0$ for flat space(time), though they can also vanish in curved spacetimes.
 
 ### Dynamics of the metric tensor
 
@@ -523,17 +540,17 @@ Just like we did in Part 2, we can ask whether there are constraints on the stru
 
 Again, we are looking for a term satisfying
 
-* It should give equations of motion with at most two derivatives of $g_{\mu\nu}(x)$.
+* It must contain two powers of the time derivative of $g_{\mu\nu}(x)$.
 * It must be generally covariant.
 * It must be a Lorentz scalar to be a term in the action.
 
-One simple choice is the Ricci scalar $R$. It is a coordinate-independent scalar built from the metric and its derivatives. This is an assumption about the simplest dynamics; symmetry also allows other terms, such as a cosmological constant.
+It turns out we already have a quantity that meets these requirements - the Ricci scalar $R$.  It contains two powers of the derivatives of $g_{\mu\nu}(x)$ because it contains two powers of the Christoffel symbol which is built out of derivatives of the metric.  It is generally covariant because it captures the curvature of the space independent of the coordinates used for the space.  And it is a Lorentz scalar quantity.
 
-To integrate this over spacetime, we use the coordinate-invariant measure $\sqrt{-g}\,d^4x$, where $g=\det(g_{\mu\nu})$.
+And this is almost the full answer, except that to integrate this over spacetime for the action, we can't just use $d^4 x$ because that isn't Lorentz invariant.  Instead, we must use $\sqrt{-g} d^4x$ as the integration measure where $g = det(g_{\mu\nu}(x))$ which is negative.  For flat spacetime,  $\sqrt{-g} = 1$ so this term is not needed, but for general $g_{\mu\nu}$ it is needed to ensure a Lorentz invariant integral.
 
 The result is we can add a term to our action:
 
-$$ S_{\text{gravity}}=-\frac{c^3}{16\pi G}\int R\sqrt{-g}\,d^4x $$
+$$ S \sim  \int R \sqrt{-g} d^4x $$
 
 **We've discovered the Einstein-Hilbert Action.**
 
@@ -541,22 +558,42 @@ $$ S_{\text{gravity}}=-\frac{c^3}{16\pi G}\int R\sqrt{-g}\,d^4x $$
 
 We know what to do when we find a new term in our action - we vary it!
 
-We vary with respect to the inverse metric, for which $\delta\sqrt{-g}=-\frac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$. In $\delta R$, the term $g^{\mu\nu}\delta R_{\mu\nu}$ is a total derivative, so the bulk variation of $\sqrt{-g}R$ gives the Einstein tensor. Defining the stress-energy tensor by
+This one is even more messy than the variation of the vector potential action to get to Maxwell's equations.  But if we work through it in full, we get the following:
 
-$$ \delta S_{\text{matter}}=\frac{1}{2c}\int d^4x\sqrt{-g}\,
-T_{\mu\nu}\delta g^{\mu\nu}, $$
+For the convention for $R^\rho_{\sigma\mu\nu}$ above, choose $S_g=-\frac{c^3}{16\pi G}\int R\sqrt{-g}d^4x$. Varying the inverse metric, $\delta\sqrt{-g}=-\frac12\sqrt{-g}g_{\mu\nu}\delta g^{\mu\nu}$, while $\delta R=R_{\mu\nu}\delta g^{\mu\nu}+g^{\mu\nu}\delta R_{\mu\nu}$. The last term contributes a boundary term, leaving:
 
-the bulk variation of the total action is
+$$ \delta S_g=-\frac{c^3}{16\pi G}\int d^4x\sqrt{-g}\left(R_{\mu\nu}-\frac12g_{\mu\nu}R\right)\delta g^{\mu\nu} $$
 
-$$ \delta S=\int d^4x\sqrt{-g}\left[
--\frac{c^3}{16\pi G}\left(R_{\mu\nu}-\frac12g_{\mu\nu}R\right)
-+\frac{1}{2c}T_{\mu\nu}\right]\delta g^{\mu\nu}. $$
+To include matter, define its stress-energy tensor by $\delta S_m=\frac{1}{2c}\int d^4x\sqrt{-g}T_{\mu\nu}\delta g^{\mu\nu}$. Setting $\delta(S_g+S_m)=0$ for arbitrary $\delta g^{\mu\nu}$ gives:
 
-Setting this to zero for arbitrary $\delta g^{\mu\nu}$ gives:
+$$ R_{\mu\nu}-\frac12g_{\mu\nu}R=\frac{8\pi G}{c^4}T_{\mu\nu} $$
 
-$$ R_{\mu\nu}-\frac12g_{\mu\nu}R
-=\frac{8\pi G}{c^4}T_{\mu\nu}. $$
+The normalization is chosen so that the weak-field, low-velocity limit reproduces Newton's law. **We've discovered the Einstein Field Equations.**
 
-The normalization is chosen so that the weak-field, low-velocity limit reproduces Newton's law: $G_{00}\simeq2\nabla^2\Phi/c^2$ and $T_{00}\simeq\rho c^2$ give $\nabla^2\Phi=4\pi G\rho$.
 
-**We've discovered the Einstein Field Equations.**
+<!--
+# OLD
+
+Thie section contains some alterantive derivations, not yet complete.
+
+### Motion of an object in curved spacetime
+
+Given that there is no external force/potential, and that instead we have changed the shape of spacetime, we expect that relative to this new coordinates, on object does not accelerate.
+
+$$ \frac{d^2 X^\mu}{dT^2} = 0$$
+
+Where $X^\mu$ is the spacetime position of the object, and $T = X_0$.  This says that the object itself perceived no acceleration (and hence no force) in it's own local coordinates.
+
+With this - we can do a few lines of algebra to get:
+
+$$ \frac{dX^\mu}{dT} = \frac{dx^\nu}{dT}\frac{\partial X^\mu}{\partial x^\nu} $$
+$$ \frac{d^2 X^\mu}{dT^2} = \frac{d^2 x^\nu}{dT^2}\frac{\partial X^\mu}{\partial x^\nu} + \frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\frac{\partial^2 X^\mu}{\partial x^\nu\partial x^\alpha} $$
+$$ 0 = \frac{d^2 x^\nu}{dT^2}\frac{\partial X^\mu}{\partial x^\nu} + \frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\frac{\partial^2 X^\mu}{\partial x^\nu\partial x^\alpha} $$
+$$ \frac{d^2 x^\nu}{dT^2}\frac{\partial X^\mu}{\partial x^\nu} = - \frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\frac{\partial^2 X^\mu}{\partial x^\nu\partial x^\alpha} $$
+$$ \frac{d^2 x^\lambda}{dT^2} = - \frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\left[\frac{\partial^2 X^\mu}{\partial x^\nu\partial x^\alpha}\frac{\partial x^\lambda}{\partial X^\mu} \right]$$
+
+Calling the term in square brackets $\Gamma^\lambda_{\nu\alpha} = \frac{\partial^2 X^\mu}{\partial x^\nu\partial x^\alpha}\frac{\partial x^\lambda}{\partial X^\mu}$ we get:
+
+$$ \frac{d^2 x^\lambda}{dT^2} = - \Gamma^\lambda_{\nu\alpha} \frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}$$
+
+-->
