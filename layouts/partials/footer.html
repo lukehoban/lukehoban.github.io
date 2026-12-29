@@ -1,0 +1,9 @@
+{{- if .Site.Copyright }}
+<footer>
+{{ .Site.Copyright | markdownify }}
+</footer>
+{{- end }}
+{{- if not .Site.IsServer }}
+{{- template "_internal/google_analytics.html" . }}
+{{- end }}
+<script src="{{ relURL "js/dark-mode.js" }}"></script>

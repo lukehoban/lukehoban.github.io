@@ -4,6 +4,12 @@ title = 'Luke Hoban'
 theme = 'hugo-vitae'
 googleAnalytics = "G-CLX7VFMYC9"
 
+[markup.goldmark.extensions.passthrough]
+	enable = true
+	[markup.goldmark.extensions.passthrough.delimiters]
+		block = [['$$', '$$']]
+		inline = [['$', '$']]
+
 [params]
 	# Enable dark mode as default
 	#darkmode = true
