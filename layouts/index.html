@@ -1,25 +1,15 @@
 {{- define "main" }}
 {{- $home := .Site.GetPage "/homepage.md" }}
-<section class="hero">
 <div class="wrap">
-{{- if .Site.Params.Avatar }}<img class="hero-avatar" src="{{ relURL .Site.Params.Avatar }}" alt="Portrait of {{ .Site.Title }}" width="112" height="112">{{ end }}
-<div>
-<h1>{{ .Site.Title }}</h1>
-{{- with $home.Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
-<ul class="hero-links">
-{{- range .Site.Params.social }}
-<li><a href="{{ relURL .url }}"><i class="icons {{ .icon }}" aria-hidden="true"></i> {{ .name }}</a></li>
-{{- end }}
-</ul>
-</div>
-</div>
+<section class="intro">
+<h1 class="visually-hidden">{{ .Site.Title }}</h1>
+{{- with $home.Params.intro }}<p>{{ . | markdownify }}</p>{{ end }}
 </section>
-<div class="wrap">
 {{- $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections }}
 {{- $pages = where $pages "Params.hidden" "ne" true }}
 {{- if $pages }}
 <section class="latest">
-<h2 class="section-title">Latest writing</h2>
+<h2>Writing</h2>
 {{ partial "postlist.html" $pages }}
 <p class="all-posts"><a href="{{ "/posts/" | relURL }}">All posts &rarr;</a></p>
 </section>
