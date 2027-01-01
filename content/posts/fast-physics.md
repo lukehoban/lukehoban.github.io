@@ -32,6 +32,7 @@ Along the way, we'll "discover" all of the following:
 * Einstein Field Equations
 * Fermat's principle
 * Stationary action
+* Euler's formula
 * Planck's constant
 * Quantum mechanics
 
@@ -708,9 +709,23 @@ That's fatal for a real $\alpha$.  We're adding up every path, so $\epsilon$ can
 * If $\alpha$ is positive, the contribution from quick wiggles grows without limit as $\epsilon$ grows.
 * If $\alpha$ is negative, the contribution from the $n=1$ wiggle grows without limit instead.
 
-The same thing happens if $\alpha$ is a complex number with any real part at all.  The only option left is for $\alpha$ to be purely imaginary.  Then $e^{\alpha S}$ always has size $1$, and only its phase changes, since Euler showed in the 1740s that $e^{i\theta} = \cos\theta + i \sin\theta$.
+The same thing happens if $\alpha$ is a complex number with any real part at all.  The only option left is for $\alpha$ to be purely imaginary.
 
-That's an oscillation, just like we had for light!  Every path contributes the same amount, but paths cancel with their neighbors, except where $S$ is stationary.  So it's exactly the fact that the principle is about *stationary* action, and not least action, that tells us what kind of sum this has to be.
+What does an imaginary exponential look like?  Let's split it into its real and imaginary parts, $e^{i\theta} = a(\theta) + i b(\theta)$, and assume that the usual rule for the derivative of an exponential still works:
+
+$$ \frac{d}{d\theta} e^{i\theta} = i e^{i\theta} = -b(\theta) + i a(\theta) $$
+
+So $\frac{da}{d\theta} = -b$ and $\frac{db}{d\theta} = a$, starting from $a = 1$ and $b = 0$ because $e^0 = 1$.  This means that the size never changes:
+
+$$ \frac{d}{d\theta} \left(a^2 + b^2\right) = -2ab + 2ba = 0 $$
+
+So the point $(a, b)$ stays on a circle of radius $1$.  The size of its derivative, $(-b, a)$, is also $1$, so $\theta$ is just the distance it has travelled around the circle, which is the angle.  And the coordinates of a point at angle $\theta$ on that circle are the cosine and sine:
+
+$$ e^{i\theta} = \cos\theta + i \sin\theta $$
+
+**We've discovered Euler's formula!**  (Euler got there first, in 1748.)
+
+So $e^{\alpha S}$ always has size $1$, and only its angle, or *phase*, changes as $S$ does.  That's an oscillation, just like we had for light!  Every path contributes the same amount, but paths cancel with their neighbors, except where $S$ is stationary.  So it's exactly the fact that the principle is about *stationary* action, and not least action, that tells us what kind of sum this has to be.
 
 **If our guess is right, we've discovered why the action is stationary!**
 
