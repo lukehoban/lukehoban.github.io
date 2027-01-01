@@ -658,41 +658,45 @@ $$ R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R = \frac{8 \pi G}{c^4} T_{\mu\nu} $$
 
 ## Part 4: To Quantum Mechanics
 
-There's another loose end, and it goes all the way back to the Prologue.  We said that an object follows the path where the action $S$ is a minimum, and then quietly added that all we really need is for $S$ to be *stationary*.  Every step since has relied on that.  But why would nature care about stationary paths?
+There's one more loose end, all the way back in the Prologue:
 
-We don't strictly need an answer.  We showed that $\delta S = 0$ says exactly the same thing as $F=ma$, and there's nothing mysterious about that.  But it's a strange form for a law to take, and we've done well so far by taking the form of our equations seriously.  It turns out that we've already discovered something else that behaves this way.
+$$ 0 = \delta S[x(t)] $$
+
+This only says that the action is *stationary*, not that it's a minimum.  We don't strictly need a reason, since it's equivalent to $F=ma$.  But it's a strange form for a law to take, and we've already discovered something else that behaves this way.
 
 ### Why Light Takes the Quickest Path
 
-In 1662, Fermat showed that you can predict the path of a ray of light, including how it bends when it enters water or glass, by assuming that it takes the path with the least travel time $T$.  Like the action, this is really a statement about stationary paths.  For example, if we vary the point where light bounces off the inside of a curved mirror, it can end up taking the *longest* of the nearby options.
+In 1662, Fermat showed that a ray of light takes the path with the least travel time $T$.  This too is really a statement about stationary paths (light bouncing off the inside of a curved mirror can take the *longest* of the nearby options):
 
-At the end of Part 2, we guessed that light is a wave in the field $A_\mu$.  The equation for those waves, $\partial_\mu F^{\mu\nu} = 0$, only ever contains a single power of $A_\mu$.  So if we have two solutions, their sum is a solution too: waves just add.
+$$ 0 = \delta T $$
 
-So let's imagine a wave spreading out from a source in every direction, and reaching us by every possible route.  (This is close to how Huygens pictured light in 1690, with every point that a wave reaches acting as a new source.)  If the source oscillates like $\cos(\omega t)$, then the wave that took a route with travel time $T$ is what left the source a time $T$ ago.  Ignoring that some routes may contribute more strongly than others, the total is:
+In Part 2, we guessed that light is a wave in the field $A_\mu$.  Its equation is linear, so waves just add:
+
+$$ \partial_\mu F^{\mu\nu} = 0, \quad \partial_\mu F^{\prime\mu\nu} = 0 \quad \Rightarrow \quad \partial_\mu \left(F^{\mu\nu} + F^{\prime\mu\nu}\right) = 0 $$
+
+Imagine a wave $\cos(\omega t)$ spreading out from a source, and reaching us by every possible route (much like Huygens pictured light in 1690).  A route with travel time $T$ delays the wave by $T$.  Ignoring that some routes may contribute more strongly than others, the total is:
 
 $$ \sum_{routes} \cos(\omega (t - T)) $$
 
-If $\omega$ is very large, then even a small change in $T$ moves us from a peak to a trough.  So for most routes, the neighboring routes have slightly different travel times, and they all cancel out.  The exception is near a route where $T$ is stationary.  There, small changes to the route don't change $T$ (to first order), so all of the neighbors arrive in step and add up.
+Between neighboring routes, the angle inside the cosine changes by $\omega \delta T$.  If $\omega$ is very large, neighbors cancel out, unless:
 
-Those are the only routes where we'd see any light!  It doesn't matter whether $T$ is a minimum, only that it's stationary.  The light never had to work out which route was quickest.  It took all of them.
+$$ \delta T = 0 $$
 
-**We've discovered why Fermat's principle is true!**  And we've discovered that rays are only an approximation, which works when $\omega$ is large.
+**We've discovered why Fermat's principle is true!**  Light takes every route, and rays are only an approximation for when $\omega$ is large.
 
 ### Summing over Paths
 
-Now we have two laws with the same strange form.  Light follows paths where $T$ is stationary, and objects follow paths where $S$ is stationary.  For light, we know why.
-
-So here's our educated guess: what if it's the same reason?  What if an object also takes *every* path $x(t)$ between its start and end points, each path contributes some amount $w(S)$ that depends on its action, and we add them all up?
+Our educated guess: what if $\delta S = 0$ has the same explanation as $\delta T = 0$?  What if an object takes *every* path between its start and end points, each contributing some amount $w(S)$?
 
 $$ \sum_{paths} w(S[x(t)]) $$
 
-**If our guess is right, we've discovered superposition.**  An object doesn't pick one of the possibilities.  They all contribute, and just like waves, their contributions can add up or cancel out.
+**If our guess is right, we've discovered superposition.**  Every possibility contributes, and the contributions can add up or cancel out.
 
-What could $w(S)$ be?  Let's follow a single path, and split it into two stretches at some point $B$ along the way, with actions $S_1$ and $S_2$.  The first stretch delivers an amount $w(S_1)$ to $B$.  What happens to it next?
+What could $w(S)$ be?  Let's split a path in two at some point $B$.  The action is an integral over time, so the actions of the two stretches add:
 
-For light, we used the fact that waves just add.  That also means that if we double the wave arriving at $B$, we double everything that continues on from there.  Let's guess that the same is true for objects, and that what happens after $B$ depends only on what arrives there, not on how it got there.  If an amount $1$ arriving at $B$ would contribute $w(S_2)$ at the end of the path, then an amount $w(S_1)$ arriving at $B$ must contribute $w(S_1)$ times as much, which is $w(S_1) w(S_2)$.
+$$ S = S_1 + S_2 $$
 
-But we can also look at the path as a whole.  The action is an integral over time, so the actions of the two stretches add, and the path contributes $w(S_1 + S_2)$.  These are two descriptions of the same path, so they must agree:
+The first stretch delivers an amount $w(S_1)$ to $B$.  Waves add, so doubling what arrives at $B$ doubles everything that continues on from there.  We'll guess that this is true for objects too, and that what happens after $B$ depends only on what arrives there.  Then the second stretch just multiplies what arrives by $w(S_2)$:
 
 $$ w(S_1 + S_2) = w(S_1) w(S_2) $$
 
@@ -702,84 +706,92 @@ $$ w(S) = e^{\alpha S} $$
 
 ### Stationary, not Least
 
-What kind of number is $\alpha$?  The obvious choice is a negative real number, so that the path with the least action contributes the most.  Let's test that on an object attached to a spring, with $V = \frac{k}{2}x^2$, moving for a total time $t_f$.
+What kind of number is $\alpha$?  Let's test it on an object attached to a spring, with $V = \frac{k}{2}x^2$, moving for a total time $t_f$.  We'll take the path that satisfies $F=ma$, and add a wiggle that is zero at both ends:
 
-We'll start from the path that satisfies $F=ma$, and add a wiggle $\epsilon \sin\left(\frac{n \pi t}{t_f}\right)$, which is zero at both ends for any whole number $n$.  The change in $S$ has no term with a single power of $\epsilon$, because the path is stationary.  What's left is:
+$$ \delta x = \epsilon \sin\left(\frac{n \pi t}{t_f}\right) $$
+
+The path is stationary, so there is no change in $S$ with a single power of $\epsilon$.  What's left is:
 
 $$ \Delta S = \int_0^{t_f} dt \left[\frac{m}{2} \left(\frac{d \delta x}{dt}\right)^2 - \frac{k}{2} \delta x^2 \right] = \frac{\epsilon^2 t_f}{4} \left[ \frac{m n^2 \pi^2}{t_f^2} - k \right] $$
 
-For quick wiggles, with large $n$, this is always positive.  But for $n=1$ it's *negative* once $t_f > \pi \sqrt{\frac{m}{k}}$, which is half of the time the spring takes to go back and forth.  So after half an oscillation, the real path isn't the one with the least action!  Some nearby paths have more, and some have less.
+For large $n$ this is positive.  But once $t_f > \pi \sqrt{\frac{m}{k}}$, which is half an oscillation of the spring, it's *negative* for $n=1$.  The real path isn't the one with the least action!
 
-That's fatal for a real $\alpha$.  We're adding up every path, so $\epsilon$ can be as large as we like:
+Our sum includes every $\epsilon$, however large.  So if $\alpha$ has a real part, some contributions grow without limit:
 
-* If $\alpha$ is positive, the contribution from quick wiggles grows without limit as $\epsilon$ grows.
-* If $\alpha$ is negative, the contribution from the $n=1$ wiggle grows without limit instead.
+$$ Re(\alpha) > 0: \quad \left|e^{\alpha \Delta S}\right| \rightarrow \infty \quad \text{for large } n $$
+$$ Re(\alpha) < 0: \quad \left|e^{\alpha \Delta S}\right| \rightarrow \infty \quad \text{for } n = 1 $$
 
-The same thing happens if $\alpha$ is a complex number with any real part at all.  The only option left is for $\alpha$ to be purely imaginary.
+The only option left is for $\alpha$ to be purely imaginary.
 
-What does an imaginary exponential look like?  Let's split it into its real and imaginary parts, $e^{i\theta} = a(\theta) + i b(\theta)$, and assume that the usual rule for the derivative of an exponential still works:
+### Imaginary Exponentials
 
-$$ \frac{d}{d\theta} e^{i\theta} = i e^{i\theta} = -b(\theta) + i a(\theta) $$
+What does an imaginary exponential look like?  Let's write $e^{i\theta} = a(\theta) + i b(\theta)$, and assume that the usual rule for the derivative of an exponential still works:
 
-So $\frac{da}{d\theta} = -b$ and $\frac{db}{d\theta} = a$, starting from $a = 1$ and $b = 0$ because $e^0 = 1$.  This means that the size never changes:
-
+$$ \frac{d}{d\theta} e^{i\theta} = i e^{i\theta} = -b + i a $$
+$$ \frac{da}{d\theta} = -b, \quad \frac{db}{d\theta} = a $$
 $$ \frac{d}{d\theta} \left(a^2 + b^2\right) = -2ab + 2ba = 0 $$
 
-So the point $(a, b)$ stays on a circle of radius $1$.  The size of its derivative, $(-b, a)$, is also $1$, so $\theta$ is just the distance it has travelled around the circle, which is the angle.  And the coordinates of a point at angle $\theta$ on that circle are the cosine and sine:
+At $\theta = 0$ we have $(a, b) = (1, 0)$, so $(a, b)$ always stays on a circle of radius $1$.  Its derivative $(-b, a)$ also has size $1$, so $\theta$ is the distance travelled around the circle, which is the angle:
 
 $$ e^{i\theta} = \cos\theta + i \sin\theta $$
 
 **We've discovered Euler's formula!**  (Euler got there first, in 1748.)
 
-So $e^{\alpha S}$ always has size $1$, and only its angle, or *phase*, changes as $S$ does.  That's an oscillation, just like we had for light!  Every path contributes the same amount, but paths cancel with their neighbors, except where $S$ is stationary.  So it's exactly the fact that the principle is about *stationary* action, and not least action, that tells us what kind of sum this has to be.
+So $w(S)$ oscillates, just like light!  Every path contributes the same size, but with a different angle, or *phase*.  Neighboring paths cancel out, unless:
+
+$$ \delta S = 0 $$
 
 **If our guess is right, we've discovered why the action is stationary!**
 
 ### Planck's Constant
 
-There's one more thing we need.  We can't take the exponential of something with units, and $S$ has units of energy multiplied by time.  So just like when we needed $c$ to compare distance with time, we have to introduce a new constant.  We'll call it $\hbar$, with the same units as $S$, so that $\alpha = \frac{i}{\hbar}$:
+We can't take the exponential of something with units, and $S$ has units of energy multiplied by time.  So just like we needed $c$ to compare distance with time, we need a new constant $\hbar$ with the same units as $S$:
 
+$$ \alpha = \frac{i}{\hbar} $$
 $$ \sum_{paths} e^{i S[x(t)] / \hbar} $$
 
-(Picking $-i$ instead would make no difference to anything we can measure.)
+**We've discovered the path integral!**  (Picking $-i$ would make no difference to anything we can measure.)
 
-**We've discovered the path integral!**
+Multiplying $S$ by a constant never changed $\delta S = 0$, but it does change this sum.  So $\hbar$ sets a scale for what counts as a large action, and it must be the same for every object, because objects that interact share a single total action.
 
-This is a new kind of fact about the world.  Until now, we could have multiplied the whole action by any number and $\delta S = 0$ would have given the same paths.  Now the size of $S$ matters, and $\hbar$ tells us what counts as big.  It also has to be the same $\hbar$ for every object, because objects that interact share a single total action.
+When $S$ changes by much more than $\hbar$ between neighboring paths, only the stationary path survives:
 
-When $S$ changes by much more than $\hbar$ between neighboring paths, everything cancels except right around the stationary path, and we're back to $F=ma$.  This is the *classical limit*, and it closes the loop with the Prologue: the law we started from is what's left over when all of the other paths cancel.
+$$ \hbar \rightarrow 0 \quad \Rightarrow \quad \delta S = 0 \quad \Rightarrow \quad F = ma $$
 
-So just like we could pick $c$ to be larger than any velocity we'd tested, we can pick $\hbar$ to be smaller than any action we'd tested.  All of our physics so far is the approximation for when $\hbar$ is small.
+This is the *classical limit*.  Just like we picked $c$ to be larger than any velocity we'd tested, we can pick $\hbar$ to be smaller than any action we'd tested, and everything in the Prologue still holds.
 
-**We've discovered Planck's constant!**  (Though as with $c$, we don't know its value, and only an experiment can tell us that it isn't zero.)
+**We've discovered Planck's constant!**  (Though as with $c$, only an experiment can tell us its value, or that it isn't zero.)
 
 ### Objects are Waves
 
-What would that experiment be?  In the Prologue, we dropped the total derivative term from $\delta S$ because we held both ends of the path fixed.  If we instead move the final endpoint by $\delta x$, still following a stationary path, then that's the only term that's left:
+In the Prologue, we dropped the total derivative term from $\delta S$ because both ends of the path were fixed.  If we instead move the final endpoint by $\delta x$, that's the only term left:
 
 $$ \delta S = m\frac{dx}{dt} \delta x = p \delta x $$
 
-Where $p = m\frac{dx}{dt}$ is the momentum.  So as we move the endpoint, the phase $\frac{S}{\hbar}$ changes by $\frac{p \delta x}{\hbar}$, and it gets back to where it started each time we move by:
+Where $p = m\frac{dx}{dt}$ is the momentum.  The phase $\frac{S}{\hbar}$ gets back to where it started when it changes by $2\pi$, so the contribution repeats each time we move by a distance $\lambda$:
 
+$$ \frac{p \lambda}{\hbar} = 2 \pi $$
 $$ \lambda = \frac{2 \pi \hbar}{p} $$
 
-**We've discovered the de Broglie wavelength!**  Every moving object has one, so matter behaves like a wave too, and we didn't need a new guess to find it.  (De Broglie proposed these *matter waves* in 1924.)
+**We've discovered the de Broglie wavelength!**  Matter behaves like a wave too, and we didn't need a new guess to find it.  (De Broglie proposed these *matter waves* in 1924.)
 
-So let's send objects, all with the same momentum $p$, at a wall with two narrow slits a distance $d$ apart, and see where they land on a screen a long distance $L$ behind it.  At a distance $y$ from the center of the screen, the paths through the two slits differ in length by about $\frac{d y}{L}$.  Where that's a whole number of wavelengths the two contributions add up, and halfway between those places they cancel.  So we should see stripes, separated by:
+To measure it, let's send objects at a wall with two narrow slits a distance $d$ apart, and see where they land on a screen a long distance $L$ behind it.  At a distance $y$ from the center, the two paths differ in length by about $\frac{d y}{L}$, and they add up when that's a whole number of wavelengths.  So we should see stripes separated by:
 
 $$ \Delta y = \frac{\lambda L}{d} = \frac{2 \pi \hbar L}{p d} $$
 
-Everything here except $\hbar$ is something we can measure with a ruler, a clock and a scale.
+We can measure everything here except $\hbar$, so this tells us its value.
 
-To say how many objects land at each place, we need one last guess, because our sum is a complex number and a number of objects isn't.  The action for the field in Part 2 was built from the square of $F_{\mu\nu}$, and so is its energy, which means the brightness of light is proportional to the square of its wave.  Let's guess that the same is true here: the *probability* of finding the object somewhere is proportional to $\left|\sum e^{iS/\hbar}\right|^2$.
+How many objects land at each place?  Our sum is a complex number, so we need one last guess.  The energy of the field in Part 2, like its action, is built from the square of $F_{\mu\nu}$, so the brightness of light is proportional to the square of its wave.  Let's guess that the *probability* $P$ of finding an object somewhere works the same way:
 
-**We've guessed the Born rule.**  It's a big change.  We can no longer say where an object will go, only how likely it is to go there.
+$$ P \propto \left|\sum_{paths} e^{i S[x(t)] / \hbar}\right|^2 $$
+
+**We've guessed the Born rule.**  We can no longer say where an object will go, only how likely it is to go there.
 
 **We've discovered quantum mechanics!**
 
-(How small is $\hbar$?  When this was finally tested, in 1927, by [bouncing electrons off a nickel crystal](https://www.nature.com/articles/119558a0) whose rows of atoms play the role of the slits, the wavelength matched $\hbar \approx 10^{-34}$ joule seconds.  A ball with a mass of $0.1$ kg thrown at $10$ m/s has an $\frac{S}{\hbar}$ of about $5 \times 10^{34}$ after one second, so it's no surprise that nobody in the 1700s noticed.  For an electron crossing an atom, it's about $1$, and there's no such thing as *the* path.)
+(How small is $\hbar$?  In 1927, [bouncing electrons off a nickel crystal](https://www.nature.com/articles/119558a0), with rows of atoms in place of slits, matched $\hbar \approx 10^{-34}$ joule seconds.  For a $0.1$ kg ball thrown at $10$ m/s for one second, $\frac{S}{\hbar} \approx 5 \times 10^{34}$, so it's no surprise that nobody in the 1700s noticed.  For an electron crossing an atom, $\frac{S}{\hbar} \approx 1$, and there's no such thing as *the* path.)
 
-We've skipped over what it really means to add up infinitely many paths, which takes real care, and we've only used our low velocity action.  But this way of thinking about quantum mechanics is a real one.  It was [developed by Feynman in 1948](https://authors.library.caltech.edu/records/9h858-5hv71), more than 20 years after quantum mechanics was first discovered by a very different route.
+We've skipped over what it really means to add up infinitely many paths, and only used our low velocity action.  But this is a real way to do quantum mechanics, [developed by Feynman in 1948](https://authors.library.caltech.edu/records/9h858-5hv71).
 
 ## Conclusion
 
