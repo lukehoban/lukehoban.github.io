@@ -1,7 +1,7 @@
 ---
 title: "A Fast Path to Modern Physics"
 date: 2023-08-18T13:44:49-07:00
-description: "A path from Newtonian mechanics to relativity, electromagnetism, and gravity."
+description: "A path from Newtonian mechanics to relativity, electromagnetism, gravity, and quantum mechanics."
 tags: ["physics", "relativity", "electromagnetism"]
 draft: false
 math: true
