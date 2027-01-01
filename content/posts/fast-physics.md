@@ -30,6 +30,15 @@ Along the way, we'll "discover" all of the following:
 * Curvature tensor
 * Einstein-Hilbert Action
 * Einstein Field Equations
+* Fermat's principle
+* Superposition
+* Euler's formula
+* Stationary action
+* Path integral
+* Planck's constant
+* De Broglie wavelength
+* Born rule
+* Quantum mechanics
 
 Let's dig in!
 
@@ -79,7 +88,7 @@ Let $S[x(t)]$ be the *action* associated with a given function $x(t)$.  It is a 
 
 $$ S[x(t)] = \int dt \left[\frac{m}{2} \left(\frac{dx}{dt}\right)^2 - V(x(t)) \right] $$
 
-The principle of least action says that the path $x(t)$ followed by the object will be the one for which $S[x(t)]$ is a minimum.  We know that one way to find the minimum is to take the derivative and set it to zero (strictly, this finds any path where $S$ is *stationary*, and that's all we'll need).  In this case "take the derivative" means "vary the functional with respect to small changes to the path $x(t)$".  We take a path $x(t)$ between a start and end point, and vary it slightly, holding both ends fixed.  This is expressed as:
+The principle of least action says that the path $x(t)$ followed by the object will be the one for which $S[x(t)]$ is a minimum.  We know that one way to find the minimum is to take the derivative and set it to zero (strictly, this finds any path where $S$ is *stationary*, and that's all we'll need; we'll discover why in Part 4).  In this case "take the derivative" means "vary the functional with respect to small changes to the path $x(t)$".  We take a path $x(t)$ between a start and end point, and vary it slightly, holding both ends fixed.  This is expressed as:
 
 $$ 0 = \delta S[x(t)] $$
 
@@ -647,7 +656,150 @@ $$ R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R = \frac{8 \pi G}{c^4} T_{\mu\nu} $$
 
 **We've discovered the Einstein Field Equations.**
 
+## Part 4: To Quantum Mechanics
+
+There's one more loose end, all the way back in the Prologue:
+
+$$ 0 = \delta S[x(t)] $$
+
+This only says that the action is *stationary*, not that it's a minimum.  We don't strictly need a reason, since it's equivalent to $F=ma$.  But it's a strange form for a law to take, and we've already discovered something else that behaves this way.
+
+### Why Light Takes the Quickest Path
+
+In 1662, Fermat showed that a ray of light takes the path with the least travel time $T$.  This too is really a statement about stationary paths (light bouncing off the inside of a curved mirror can take the *longest* of the nearby options):
+
+$$ 0 = \delta T $$
+
+In Part 2, we guessed that light is a wave in the field $A_\mu$.  Its equation is linear, so waves just add:
+
+$$ \partial_\mu F^{\mu\nu} = 0, \quad \partial_\mu F^{\prime\mu\nu} = 0 \quad \Rightarrow \quad \partial_\mu \left(F^{\mu\nu} + F^{\prime\mu\nu}\right) = 0 $$
+
+Imagine a wave $\cos(\omega t)$ spreading out from a source, and reaching us by every possible route (much like Huygens pictured light in 1690).  A route with travel time $T$ delays the wave by $T$.  Ignoring that some routes may contribute more strongly than others, the total is:
+
+$$ \sum_{routes} \cos(\omega (t - T)) $$
+
+Between neighboring routes, the angle inside the cosine changes by $\omega \delta T$.  If $\omega$ is very large, neighbors cancel out, unless:
+
+$$ \delta T = 0 $$
+
+**We've discovered why Fermat's principle is true!**  Light takes every route, and rays are only an approximation for when $\omega$ is large.
+
+### Summing over Paths
+
+Our educated guess: what if $\delta S = 0$ has the same explanation as $\delta T = 0$?  What if an object takes *every* path between its start and end points, each contributing some amount $w(S)$?
+
+$$ \sum_{paths} w(S[x(t)]) $$
+
+**If our guess is right, we've discovered superposition.**  Every possibility contributes, and the contributions can add up or cancel out.
+
+What could $w(S)$ be?  Let's split a path in two at some point $B$.  The action is an integral over time, so the actions of the two stretches add:
+
+$$ S = S_1 + S_2 $$
+
+The first stretch delivers an amount $w(S_1)$ to $B$.  Waves add, so doubling what arrives at $B$ doubles everything that continues on from there.  We'll guess that this is true for objects too, and that what happens after $B$ depends only on what arrives there.  Then the second stretch just multiplies what arrives by $w(S_2)$:
+
+$$ w(S_1 + S_2) = w(S_1) w(S_2) $$
+
+The only smooth functions that do this (other than zero) are exponentials, so for some constant $\alpha$:
+
+$$ w(S) = e^{\alpha S} $$
+
+### Stationary, not Least
+
+What kind of number is $\alpha$?  Let's test it on an object attached to a spring, with $V = \frac{k}{2}x^2$, moving for a total time $t_f$.  We'll take the path that satisfies $F=ma$, and add a wiggle that is zero at both ends:
+
+$$ \delta x = \epsilon \sin\left(\frac{n \pi t}{t_f}\right) $$
+
+The path is stationary, so there is no change in $S$ with a single power of $\epsilon$.  What's left is:
+
+$$ \Delta S = \int_0^{t_f} dt \left[\frac{m}{2} \left(\frac{d \delta x}{dt}\right)^2 - \frac{k}{2} \delta x^2 \right] = \frac{\epsilon^2 t_f}{4} \left[ \frac{m n^2 \pi^2}{t_f^2} - k \right] $$
+
+For large $n$ this is positive.  But once $t_f > \pi \sqrt{\frac{m}{k}}$, which is half an oscillation of the spring, it's *negative* for $n=1$.  The real path isn't the one with the least action!
+
+Our sum includes every $\epsilon$, however large.  So if $\alpha$ has a real part, some contributions grow without limit:
+
+$$ Re(\alpha) > 0: \quad \left|e^{\alpha \Delta S}\right| \rightarrow \infty \quad \text{for large } n $$
+$$ Re(\alpha) < 0: \quad \left|e^{\alpha \Delta S}\right| \rightarrow \infty \quad \text{for } n = 1 $$
+
+The only option left is for $\alpha$ to be purely imaginary.
+
+### Imaginary Exponentials
+
+What does an imaginary exponential look like?  Let's write $e^{i\theta} = a(\theta) + i b(\theta)$, and assume that the usual rule for the derivative of an exponential still works:
+
+$$ \frac{d}{d\theta} e^{i\theta} = i e^{i\theta} = -b + i a $$
+$$ \frac{da}{d\theta} = -b, \quad \frac{db}{d\theta} = a $$
+$$ \frac{d}{d\theta} \left(a^2 + b^2\right) = -2ab + 2ba = 0 $$
+
+At $\theta = 0$ we have $(a, b) = (1, 0)$, so $(a, b)$ always stays on a circle of radius $1$.  Its derivative $(-b, a)$ also has size $1$, so $\theta$ is the distance travelled around the circle, which is the angle:
+
+$$ e^{i\theta} = \cos\theta + i \sin\theta $$
+
+**We've discovered Euler's formula!**  (Euler got there first, in 1748.)
+
+So $w(S)$ oscillates, just like light!  Every path contributes the same size, but with a different angle, or *phase*.  Neighboring paths cancel out, unless:
+
+$$ \delta S = 0 $$
+
+**If our guess is right, we've discovered why the action is stationary!**
+
+### Planck's Constant
+
+We can't take the exponential of something with units, and $S$ has units of energy multiplied by time.  So just like we needed $c$ to compare distance with time, we need a new constant $\hbar$ with the same units as $S$:
+
+$$ \alpha = \frac{i}{\hbar} $$
+$$ \sum_{paths} e^{i S[x(t)] / \hbar} $$
+
+**We've discovered the path integral!**  (Picking $-i$ would make no difference to anything we can measure.)
+
+Multiplying $S$ by a constant never changed $\delta S = 0$, but it does change this sum.  So $\hbar$ sets a scale for what counts as a large action, and it must be the same for every object, because objects that interact share a single total action.
+
+When $S$ changes by much more than $\hbar$ between neighboring paths, only the stationary path survives:
+
+$$ \hbar \rightarrow 0 \quad \Rightarrow \quad \delta S = 0 \quad \Rightarrow \quad F = ma $$
+
+This is the *classical limit*.  Just like we picked $c$ to be larger than any velocity we'd tested, we can pick $\hbar$ to be smaller than any action we'd tested, and everything in the Prologue still holds.
+
+**We've discovered Planck's constant!**  (Though as with $c$, only an experiment can tell us its value, or that it isn't zero.)
+
+### Objects are Waves
+
+In the Prologue, we dropped the total derivative term from $\delta S$ because both ends of the path were fixed.  If we instead move the final endpoint by $\delta x$, that's the only term left:
+
+$$ \delta S = m\frac{dx}{dt} \delta x = p \delta x $$
+
+Where $p = m\frac{dx}{dt}$ is the momentum.  The phase $\frac{S}{\hbar}$ gets back to where it started when it changes by $2\pi$, so the contribution repeats each time we move by a distance $\lambda$:
+
+$$ \frac{p \lambda}{\hbar} = 2 \pi $$
+$$ \lambda = \frac{2 \pi \hbar}{p} $$
+
+**We've discovered the de Broglie wavelength!**  Matter behaves like a wave too, and we didn't need a new guess to find it.  (De Broglie proposed these *matter waves* in 1924.)
+
+To measure it, let's send objects at a wall with two narrow slits a distance $d$ apart, and see where they land on a screen a long distance $L$ behind it.  At a distance $y$ from the center, the two paths differ in length by about $\frac{d y}{L}$, and they add up when that's a whole number of wavelengths.  So we should see stripes separated by:
+
+$$ \Delta y = \frac{\lambda L}{d} = \frac{2 \pi \hbar L}{p d} $$
+
+We can measure everything here except $\hbar$, so this tells us its value.
+
+How many objects land at each place?  Our sum is a complex number, so we need one last guess.  The energy of the field in Part 2, like its action, is built from the square of $F_{\mu\nu}$, so the brightness of light is proportional to the square of its wave.  Let's guess that the *probability* $P$ of finding an object somewhere works the same way:
+
+$$ P \propto \left|\sum_{paths} e^{i S[x(t)] / \hbar}\right|^2 $$
+
+**We've guessed the Born rule.**  We can no longer say where an object will go, only how likely it is to go there.
+
+**We've discovered quantum mechanics!**
+
+(How small is $\hbar$?  In 1927, [bouncing electrons off a nickel crystal](https://www.nature.com/articles/119558a0), with rows of atoms in place of slits, matched $\hbar \approx 10^{-34}$ joule seconds.  For a $0.1$ kg ball thrown at $10$ m/s for one second, $\frac{S}{\hbar} \approx 5 \times 10^{34}$, so it's no surprise that nobody in the 1700s noticed.  For an electron crossing an atom, $\frac{S}{\hbar} \approx 1$, and there's no such thing as *the* path.)
+
+We've skipped over what it really means to add up infinitely many paths, and only used our low velocity action.  But this is a real way to do quantum mechanics, [developed by Feynman in 1948](https://authors.library.caltech.edu/records/9h858-5hv71).
+
+## Conclusion
+
 And that's as far as we'll go!  We started with $F=ma$, and every step since has been either calculus, or a guess that the pattern we'd just found was more than a coincidence.
+
+Those guesses gave us relativity, electromagnetism, gravity and quantum mechanics.  What they couldn't give us is the values of $c$, $G$ and $\hbar$, or any guarantee that we'd guessed right.  For that, we have to go out and measure.
+
+There's also an obvious next step that we haven't taken.  We only summed over the paths of an object, but the electromagnetic field and the metric have actions too.  Doing the same for the electromagnetic field leads to quantum electrodynamics.  Doing it for the metric, and so for gravity, is still an open problem today.
 
 
 <!--
