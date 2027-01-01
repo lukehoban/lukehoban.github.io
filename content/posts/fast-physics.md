@@ -681,7 +681,11 @@ So here's our educated guess: what if it's the same reason?  What if an object a
 
 $$ \sum_{paths} w(S[x(t)]) $$
 
-What could $w(S)$ be?  If one stretch of a path is followed by another, their actions add, because $S$ is an integral over time.  For light, a delay followed by another delay is just the combined delay.  The simplest equivalent here is that the contributions of the two stretches multiply:
+What could $w(S)$ be?  Let's follow a single path, and split it into two stretches at some point $B$ along the way, with actions $S_1$ and $S_2$.  The first stretch delivers an amount $w(S_1)$ to $B$.  What happens to it next?
+
+For light, we used the fact that waves just add.  That also means that if we double the wave arriving at $B$, we double everything that continues on from there.  Let's guess that the same is true for objects, and that what happens after $B$ depends only on what arrives there, not on how it got there.  If an amount $1$ arriving at $B$ would contribute $w(S_2)$ at the end of the path, then an amount $w(S_1)$ arriving at $B$ must contribute $w(S_1)$ times as much, which is $w(S_1) w(S_2)$.
+
+But we can also look at the path as a whole.  The action is an integral over time, so the actions of the two stretches add, and the path contributes $w(S_1 + S_2)$.  These are two descriptions of the same path, so they must agree:
 
 $$ w(S_1 + S_2) = w(S_1) w(S_2) $$
 
