@@ -1,6 +1,6 @@
 ---
 title: "A Trust Ladder for Agents"
-date: 2027-01-01T09:00:00-08:00
+date: 2027-01-05T00:00:00-08:00
 description: "How much should an agent do on its own? It depends on who approves, who can see, and how easily you can undo it."
 tags: ["agents"]
 draft: true

@@ -1,6 +1,6 @@
 ---
 title: "When Agents Write the Code, the Hard Part Is Knowing What to Build"
-date: 2027-01-01T09:00:00-08:00
+date: 2027-01-04T00:00:00-08:00
 description: "If agents can land more of the code, what should a team's velocity actually mean?"
 tags: ["agents"]
 draft: true

@@ -1,6 +1,6 @@
 ---
 title: "Multiplayer for Agents Already Exists: It's Issues and PRs"
-date: 2027-01-01T09:00:00-08:00
+date: 2027-01-06T00:00:00-08:00
 description: "Agents don't need a new kind of collaborative editor to work with us. They can use the one place we already work together."
 tags: ["agents"]
 draft: true
