@@ -16,8 +16,6 @@ I've never seen this approach used in other physics books or papers, and it does
 
 We'll imagine ourselves as physicists from the 1700s who know Newtonian mechanics and look for a path by which we could have plausibly discovered much of 19th- and 20th-century physics, mostly just by recognizing the structure of various equations as possible low-velocity approximations of other more structured forms, and then taking seriously the symmetries we discover in those new forms.  In the prologue, we'll just reformulate $F=ma$ in a way well known in the 1700s. Then we'll make some more educated guesses to discover the rest of this physics.
 
-The rule of the game is that $F=ma$ and calculus are all we get to start with.  Everything else has to be worked out from there, or be an *educated guess* that we call out when we make it.
-
 Along the way, we'll "discover" all of the following:
 * The speed of light
 * Lorentz covariance
