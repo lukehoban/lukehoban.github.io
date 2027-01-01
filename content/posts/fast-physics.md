@@ -34,6 +34,7 @@ Along the way, we'll "discover" all of the following:
 * Stationary action
 * Euler's formula
 * Planck's constant
+* Matter waves
 * Quantum mechanics
 
 Let's dig in!
@@ -753,7 +754,7 @@ Where $p = m\frac{dx}{dt}$ is the momentum.  So as we move the endpoint, the pha
 
 $$ \lambda = \frac{2 \pi \hbar}{p} $$
 
-A moving object has a wavelength!
+**We've discovered matter waves!**  Every moving object has a wavelength, and we didn't need a new guess to find it.  (De Broglie proposed this in 1924.)
 
 So let's send objects, all with the same momentum $p$, at a wall with two narrow slits a distance $d$ apart, and see where they land on a screen a long distance $L$ behind it.  At a distance $y$ from the center of the screen, the paths through the two slits differ in length by about $\frac{d y}{L}$.  Where that's a whole number of wavelengths the two contributions add up, and halfway between those places they cancel.  So we should see stripes, separated by:
 
