@@ -770,7 +770,13 @@ To say how many objects land at each place, we need one last guess, because our 
 
 We've skipped over what it really means to add up infinitely many paths, which takes real care, and we've only used our low velocity action.  But this way of thinking about quantum mechanics is a real one.  It was [developed by Feynman in 1948](https://authors.library.caltech.edu/records/9h858-5hv71), more than 20 years after quantum mechanics was first discovered by a very different route.
 
+## Conclusion
+
 And that's as far as we'll go!  We started with $F=ma$, and every step since has been either calculus, or a guess that the pattern we'd just found was more than a coincidence.
+
+Those guesses gave us relativity, electromagnetism, gravity and quantum mechanics.  What they couldn't give us is the values of $c$, $G$ and $\hbar$, or any guarantee that we'd guessed right.  For that, we have to go out and measure.
+
+There's also an obvious next step that we haven't taken.  We only summed over the paths of an object, but the electromagnetic field and the metric have actions too.  Doing the same for the electromagnetic field leads to quantum electrodynamics.  Doing it for the metric, and so for gravity, is still an open problem today.
 
 
 <!--
