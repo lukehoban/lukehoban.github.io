@@ -30,8 +30,8 @@ Along the way, we'll "discover" all of the following:
 * Curvature tensor
 * Einstein-Hilbert Action
 * Einstein Field Equations
-* Why light takes the quickest path
-* Why the action is stationary
+* Fermat's principle
+* Stationary action
 * Planck's constant
 * Quantum mechanics
 
