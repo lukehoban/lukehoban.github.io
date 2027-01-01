@@ -31,10 +31,13 @@ Along the way, we'll "discover" all of the following:
 * Einstein-Hilbert Action
 * Einstein Field Equations
 * Fermat's principle
-* Stationary action
+* Superposition
 * Euler's formula
+* Stationary action
+* Path integral
 * Planck's constant
 * De Broglie wavelength
+* Born rule
 * Quantum mechanics
 
 Let's dig in!
@@ -683,6 +686,8 @@ So here's our educated guess: what if it's the same reason?  What if an object a
 
 $$ \sum_{paths} w(S[x(t)]) $$
 
+**If our guess is right, we've discovered superposition.**  An object doesn't pick one of the possibilities.  They all contribute, and just like waves, their contributions can add up or cancel out.
+
 What could $w(S)$ be?  Let's follow a single path, and split it into two stretches at some point $B$ along the way, with actions $S_1$ and $S_2$.  The first stretch delivers an amount $w(S_1)$ to $B$.  What happens to it next?
 
 For light, we used the fact that waves just add.  That also means that if we double the wave arriving at $B$, we double everything that continues on from there.  Let's guess that the same is true for objects, and that what happens after $B$ depends only on what arrives there, not on how it got there.  If an amount $1$ arriving at $B$ would contribute $w(S_2)$ at the end of the path, then an amount $w(S_1)$ arriving at $B$ must contribute $w(S_1)$ times as much, which is $w(S_1) w(S_2)$.
@@ -738,9 +743,13 @@ $$ \sum_{paths} e^{i S[x(t)] / \hbar} $$
 
 (Picking $-i$ instead would make no difference to anything we can measure.)
 
+**We've discovered the path integral!**
+
 This is a new kind of fact about the world.  Until now, we could have multiplied the whole action by any number and $\delta S = 0$ would have given the same paths.  Now the size of $S$ matters, and $\hbar$ tells us what counts as big.  It also has to be the same $\hbar$ for every object, because objects that interact share a single total action.
 
-When $S$ changes by much more than $\hbar$ between neighboring paths, everything cancels except right around the stationary path, and we're back to $F=ma$.  So just like we could pick $c$ to be larger than any velocity we'd tested, we can pick $\hbar$ to be smaller than any action we'd tested.  All of our physics so far is the approximation for when $\hbar$ is small.
+When $S$ changes by much more than $\hbar$ between neighboring paths, everything cancels except right around the stationary path, and we're back to $F=ma$.  This is the *classical limit*, and it closes the loop with the Prologue: the law we started from is what's left over when all of the other paths cancel.
+
+So just like we could pick $c$ to be larger than any velocity we'd tested, we can pick $\hbar$ to be smaller than any action we'd tested.  All of our physics so far is the approximation for when $\hbar$ is small.
 
 **We've discovered Planck's constant!**  (Though as with $c$, we don't know its value, and only an experiment can tell us that it isn't zero.)
 
@@ -762,7 +771,9 @@ $$ \Delta y = \frac{\lambda L}{d} = \frac{2 \pi \hbar L}{p d} $$
 
 Everything here except $\hbar$ is something we can measure with a ruler, a clock and a scale.
 
-To say how many objects land at each place, we need one last guess, because our sum is a complex number and a number of objects isn't.  The action for the field in Part 2 was built from the square of $F_{\mu\nu}$, and so is its energy, which means the brightness of light is proportional to the square of its wave.  Let's guess that the same is true here: the *probability* of finding the object somewhere is proportional to $\left|\sum e^{iS/\hbar}\right|^2$.  That's a big change.  We can no longer say where an object will go, only how likely it is to go there.
+To say how many objects land at each place, we need one last guess, because our sum is a complex number and a number of objects isn't.  The action for the field in Part 2 was built from the square of $F_{\mu\nu}$, and so is its energy, which means the brightness of light is proportional to the square of its wave.  Let's guess that the same is true here: the *probability* of finding the object somewhere is proportional to $\left|\sum e^{iS/\hbar}\right|^2$.
+
+**We've guessed the Born rule.**  It's a big change.  We can no longer say where an object will go, only how likely it is to go there.
 
 **We've discovered quantum mechanics!**
 
